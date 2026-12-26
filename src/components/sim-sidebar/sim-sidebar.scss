@@ -1,0 +1,301 @@
+.sim-sidebar-shell {
+	position: relative;
+	flex: 0 0 239px;
+	height: 100vh;
+	z-index: 20;
+}
+.sim-sidebar {
+	position: relative;
+	z-index: 2;
+	width: 239px;
+	height: 100vh;
+	background: $background-card;
+	border-right: 1px solid $border-color;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	gap: 4px;
+	box-sizing: border-box;
+	.sim-menu {
+		height: 56px;
+		//border: 1px solid $border-color;
+		border-radius: 8px;
+		button {
+			width: 100%;
+			height: 100%;
+			border-radius: 8px;
+			&.active {
+				outline: rgba(2, 107, 212, 0.5) solid 1px;
+			}
+		}
+		a {
+			display: block;
+			text-decoration: none;
+			border-bottom: 1px solid $border-color-light;
+			&:last-child {
+				border-bottom: 0;
+			}
+		}
+	}
+	.sim-menu-container {
+		max-width: 180px;
+	}
+	hr {
+		width: 100%;
+		border: 0;
+		border-bottom: 1px solid $border-color-light;
+	}
+}
+.sim-sidebar-stats-toggle {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	width: 26px;
+	height: 70px;
+	transform: translateY(-50%);
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	isolation: isolate;
+	z-index: 2;
+	&::before,
+	&::after {
+		position: absolute;
+		content: '';
+		pointer-events: none;
+	}
+	&::before {
+		inset: 0;
+		background: $border-color;
+		clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+	}
+	&::after {
+		inset: 1px;
+		background: $background-card;
+		clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+	}
+	&:hover {
+		border: 0;
+		background: transparent;
+		&::before {
+			background: $border-color-light;
+		}
+		&::after {
+			background: $button-hover;
+		}
+	}
+	span {
+		position: relative;
+		z-index: 1;
+		writing-mode: vertical-rl;
+		text-orientation: upright;
+	}
+}
+.sim-sidebar-stats-panel {
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: 100%;
+	width: 320px;
+	height: 100vh;
+	padding: 16px;
+	background: $background-card;
+	border: 1px solid $border-color;
+	border-left: 0;
+	overflow-y: auto;
+	transform: translateX(-100%);
+	visibility: hidden;
+	transition:
+		transform 0.2s ease,
+		visibility 0.2s linear;
+	&.open {
+		transform: translateX(0);
+		visibility: visible;
+	}
+	.sim-dashboard-stats {
+		max-height: none;
+		overflow: visible;
+		> div {
+			box-sizing: border-box;
+			flex: 0 0 28px;
+			height: 28px;
+			min-height: 28px;
+			align-items: center;
+			padding: 0;
+		}
+		> .sim-dashboard-stats-resistance {
+			flex-basis: 110px;
+			height: 110px;
+			min-height: 110px;
+		}
+	}
+}
+.sim-sidebar-stats-content {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	section {
+		padding-bottom: 8px;
+	}
+	h2 {
+		margin: 0 0 4px;
+		color: $yellow-copy;
+		font-size: 14px;
+	}
+}
+.sim-sidebar-option {
+	border-color: transparent;
+	&.active {
+		color: $yellow-copy;
+		background: linear-gradient(90deg, rgba(211, 163, 78, 0.14), rgba(211, 163, 78, 0.02));
+		border-color: rgba(211, 163, 78, 0.25);
+	}
+}
+.sim-sidebar-topbar,
+.sim-sidebar-backdrop {
+	display: none;
+}
+.sim-sidebar-topbar {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: block;
+	pointer-events: none;
+	> button {
+		display: none;
+	}
+	.sim-sidebar-meters {
+		position: absolute;
+		right: 16px;
+		bottom: 16px;
+		left: 16px;
+		pointer-events: auto;
+	}
+}
+
+@media (max-width: $phablet-width) {
+	.sim-sidebar-shell {
+		flex: 0 0 $mobile-topbar-height;
+		width: 100%;
+		height: $mobile-topbar-height;
+		z-index: 30;
+	}
+	.sim-sidebar-topbar {
+		position: relative;
+		inset: auto;
+		z-index: 3;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: $mobile-topbar-height;
+		padding: 0 8px;
+		box-sizing: border-box;
+		background: $background-card;
+		border-top: 1px solid $border-color;
+		pointer-events: auto;
+		> button {
+			width: 36px;
+			height: 36px;
+			padding: 0;
+			justify-content: center;
+			display: flex;
+		}
+		.sim-sidebar-meters {
+			position: static;
+			display: flex;
+			align-items: center;
+			flex: 1;
+			flex-wrap: nowrap;
+			gap: 8px;
+			min-width: 0;
+			margin: 0;
+			text-align: center;
+			> div {
+				width: auto;
+				flex: 0 1 auto;
+				display: flex;
+				flex-direction: column;
+				gap: 0;
+				&:has(p:empty) {
+					display: none;
+				}
+			}
+			.dps .value,
+			.tps .value {
+				font-size: 17px;
+				line-height: 1;
+				-webkit-text-stroke: 0;
+				text-shadow: none;
+			}
+			.dps .value {
+				color: $light-blue;
+			}
+			.tps .value {
+				color: rgb(202, 56, 37);
+			}
+			.label {
+				top: 0;
+				font-size: 9px;
+				line-height: 1;
+			}
+			.time,
+			.tmi,
+			.dtps {
+				display: none;
+			}
+			> button {
+				flex: 0 0 auto;
+				width: auto;
+				height: 36px;
+				margin: 0 0 0 auto;
+				padding: 0 10px;
+			}
+		}
+	}
+	.sim-sidebar-backdrop {
+		position: fixed;
+		inset: 0 0 $mobile-topbar-height 0;
+		z-index: 1;
+		background: rgba(0, 0, 0, 0.5);
+	}
+	.menu-open .sim-sidebar-backdrop,
+	.stats-open .sim-sidebar-backdrop {
+		display: block;
+	}
+	.sim-sidebar {
+		position: fixed;
+		top: 0;
+		bottom: $mobile-topbar-height;
+		left: 0;
+		width: min(280px, 85vw);
+		overflow-y: auto;
+		justify-content: flex-start;
+		transform: translateX(-100%);
+		visibility: hidden;
+		transition:
+			transform 0.2s ease,
+			visibility 0.2s linear;
+	}
+	.menu-open .sim-sidebar {
+		transform: translateX(0);
+		visibility: visible;
+	}
+	.sim-sidebar-stats-toggle {
+		display: none;
+	}
+	.sim-sidebar-stats-panel {
+		position: fixed;
+		z-index: 2;
+		top: 0;
+		bottom: $mobile-topbar-height;
+		left: auto;
+		right: 0;
+		width: min(320px, 100vw);
+		box-sizing: border-box;
+		border-left: 1px solid $border-color;
+		border-right: 0;
+		transform: translateX(100%);
+	}
+}

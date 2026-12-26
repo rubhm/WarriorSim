@@ -1,0 +1,45 @@
+/********************************  TODO LIST  *************************
+
+item sets
+fix up mobile
+enrage ability
+base stance rage
+mace armor ignore
+sunder armor ap
+windfury + sharp
+deep wounds ++ offhand
+pinned transparencty
+Windfury Totem
+Proc is now an instant main-hand weapon strike (special attack table, no glancing), not an extra swing + AP buff (AP is baked in the swing)
+Every landed main-hand melee ability can roll it, not just white swings
+Strike has 100 ms ICD
+Strike can proc extra attacks (Hand of Justice, Thrash Blade, Sword Spec...) and paladin seals
+Strike gives no Maelstrom Weapon stack
+https://www.wowhead.com/forever/item=270275/cleansed-vilebranch-medallion ap
+
+ITEMS:
+https://www.wowhead.com/forever/item=17782/talisman-of-binding-shard
+https://www.wowhead.com/forever/item=16548/generals-plate-gauntlets
+https://www.wowhead.com/forever/item=12631/fiery-plate-gauntlets
+https://www.wowhead.com/forever/item=18815/essence-of-the-pure-flame
+https://www.wowhead.com/forever/item=21488/fetish-of-chitinous-spikes
+https://www.wowhead.com/forever/item=19289/darkmoon-card-maelstrom
+https://www.wowhead.com/forever/item=272440/defenders-grip-stabilizer
+
+
+
+Maybe do this later:
+  find somewhere to host models
+  target creature types, auras + racials
+  logo
+
+
+Check this someday:
+  Tclap adds 2.5% of ap?
+  Rend adds 2% of ap?
+  sunder armor ap ?
+  skyborn real stats
+  check execute rage refunds
+  ModCritAllPct added to all or wep specific?
+
+ */
