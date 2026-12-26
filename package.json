@@ -1,26 +1,39 @@
 {
-  "name": "package",
-  "version": "1.0.0",
-  "description": "WarriorSim",
-  "main": "main.js",
-  "devDependencies": {
-    "browser-sync": "^3.0.3",
-    "gulp": "^5.0.0",
-    "gulp-concat": "^2.6.1",
-    "gulp-cssnano": "^2.1.3",
-    "gulp-minify": "^3.1.0",
-    "gulp-sass": "^4.1.0",
-    "gulp-uglify": "^3.0.2"
-  },
+  "name": "classic-sim",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "dist": "gulp sass && gulp js-build",
-    "dev": "gulp",
-    "start": "gulp"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "node --import ./tests/register.mjs --test tests/*.test.mjs"
   },
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "gulp-rename": "^2.0.0",
-    "gulp-strip-code": "^0.1.4"
+    "@hello-pangea/dnd": "^18.0.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "@supabase/supabase-js": "^2.116.0",
+    "ag-grid-react": "^36.1.0",
+    "clsx": "^2.1.1",
+    "color-thief-react": "^2.1.0",
+    "motion": "^13.2.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-indiana-drag-scroll": "^2.2.1",
+    "react-router-dom": "^7.18.3",
+    "react-tooltip": "^6.0.8",
+    "sass": "^1.104.0",
+    "wow-model-viewer": "^1.5.3",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.1.0",
+    "oxlint": "^1.79.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.2"
   }
 }
